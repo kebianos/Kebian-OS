@@ -1,5 +1,6 @@
 kebian_os (0.0.1 alpha);
 -- Cambios: Daniel
-"
+""
 -Se aplico creo el primer scritp funcional para compilar/configurar de forma automatica la iso de el proyecto, y se esta comenzando a plantear como se estructurara el proyecto
 -Se creo el primer prototipo de logo para la distro ubicados en "logos"
+""

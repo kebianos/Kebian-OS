@@ -1,0 +1,6 @@
+build/.build
+build/auto
+build/local
+build/*.iso
+build/chroot
+build/cache

@@ -4,3 +4,13 @@ build/local
 build/*.iso
 build/chroot
 build/cache
+build/.lock
+build/chroot
+build/chroot.*
+build/binary*
+build/bootstrap
+build/common
+build/source
+build/rootfs
+build/preseed
+build/KebianOS*

@@ -12,3 +12,17 @@ fi
 if [ "$1" = "-c" ];then
   cd build && lb config --distribution trixie --architectures amd64 --archive-areas "main contrib non-free non-free-firmware" --debootstrap-options "--include=ca-certificates,apt-transport-https,gnupg" --iso-application "KebianOS" --iso-preparer "KebianOS Team" --iso-publisher "KebianOS Team: https://kebianos.github.io/" --image-name "KebianOS"
 fi
+
+#Build limpio. 
+if [ "$1" = "-l" ]; then
+  cd build && sudo lb clean
+  cd build && lb config --distribution trixie --architectures amd64 --archive-areas "main contrib non-free non-free-firmware" --debootstrap-options "--include=ca-certificates,apt-transport-https,gnupg" --iso-application "KebianOS" --iso-preparer "KebianOS Team" --iso-publisher "KebianOS Team: https://kebianos.github.io/" --image-name "KebianOS"
+  sudo lb build
+fi
+
+#Build Purgado.
+if [ "$1" = "-p" ]; then
+  cd build && sudo lb clean --purge
+  cd build && lb config --distribution trixie --architectures amd64 --archive-areas "main contrib non-free non-free-firmware" --debootstrap-options "--include=ca-certificates,apt-transport-https,gnupg" --iso-application "KebianOS" --iso-preparer "KebianOS Team" --iso-publisher "KebianOS Team: https://kebianos.github.io/" --image-name "KebianOS"
+  sudo lb build
+fi

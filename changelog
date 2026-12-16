@@ -1,6 +1,11 @@
-kebian_os (0.0.1 alpha);
--- Cambios: Daniel
-""
--Se aplico creo el primer scritp funcional para compilar/configurar de forma automatica la iso de el proyecto, y se esta comenzando a plantear como se estructurara el proyecto
--Se creo el primer prototipo de logo para la distro ubicados en "logos"
-""
+kebian_os(0.0.2) unstable; urgency=low
+
+    * Se agregaron paquetes de configuracion y metapaquetes, se agrego calamares-setting-kebianos para el instalador 
+    * Se adopto el formato de log de debian
+
+kebian_os(0.0.1) unstable; urgency=low
+
+    * Se aplico creo el primer scritp funcional para compilar/configurar de forma automatica la iso de el proyecto, y se esta comenzando a plantear como se estructurara el proyecto
+    * Se creo el primer prototipo de logo para la distro ubicados en "logos"
+    
+ -- Daniel <danny.mg302@gmail.com>  15, Dic 2026 00:00:00 -0500

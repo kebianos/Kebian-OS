@@ -1,3 +1,3 @@
 #!/bin/bash
 
-apt remove --autoremove --purge -y zutty konqueror 
+apt remove --autoremove --purge -y zutty konqueror

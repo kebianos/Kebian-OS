@@ -1,0 +1,51 @@
+
+#!/bin/sh
+set -e
+apt remove --purge -y firefox-esr
+echo "[Firefox] Preparando repositorio oficial de Mozilla..."
+
+# Dependencias necesarias
+apt-get update
+apt-get install -y wget ca-certificates gnupg
+
+# Directorio para claves APT
+install -d -m 0755 /etc/apt/keyrings
+
+# Descargar clave oficial
+wget -q https://packages.mozilla.org/apt/repo-signing-key.gpg \
+    -O /etc/apt/keyrings/packages.mozilla.org.asc
+
+# Verificar fingerprint de Mozilla
+EXPECTED="35BAA0B33E9EB396F59CA838C0BA5CE6DC6315A3"
+
+ACTUAL="$(gpg --show-keys --with-colons \
+    /etc/apt/keyrings/packages.mozilla.org.asc |
+    awk -F: '$1 == "fpr" { print $10; exit }')"
+
+if [ "$ACTUAL" != "$EXPECTED" ]; then
+    echo "[Firefox] ERROR: La clave GPG no coincide."
+    exit 1
+fi
+
+# Añadir repositorio oficial (Debian 13+)
+cat > /etc/apt/sources.list.d/mozilla.sources <<'EOF'
+Types: deb
+URIs: https://packages.mozilla.org/apt
+Suites: mozilla
+Components: main
+Signed-By: /etc/apt/keyrings/packages.mozilla.org.asc
+EOF
+
+# Priorizar paquetes oficiales de Mozilla
+cat > /etc/apt/preferences.d/mozilla <<'EOF'
+Package: *
+Pin: origin packages.mozilla.org
+Pin-Priority: 1000
+EOF
+
+# Actualizar repositorios e instalar Firefox
+apt-get update
+apt-get install -y firefox
+
+echo "[Firefox] Instalación completada correctamente."
+

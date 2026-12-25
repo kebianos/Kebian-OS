@@ -1,0 +1,6 @@
+#!/bin/bash
+
+if wget -O /tmp/onlyoffice.deb "https://github.com/ONLYOFFICE/DesktopEditors/releases/latest/download/onlyoffice-desktopeditors_amd64.deb"; then
+	cd /tmp
+	apt install ./onlyoffice.deb -y
+fi

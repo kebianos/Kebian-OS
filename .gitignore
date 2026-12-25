@@ -14,3 +14,4 @@ source
 rootfs
 preseed
 KebianOS*
+config/packages.chroot/onlyoffice*
